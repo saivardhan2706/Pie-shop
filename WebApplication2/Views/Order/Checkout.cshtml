@@ -1,0 +1,78 @@
+﻿@model Order
+
+<div class="container py-5">
+    <h3 class="mb-4 text-center text-primary fw-bold">
+        You're just one step away from your delicious pies 🥧
+    </h3>
+     <div asp-validation-summary="All" class="text-danger"></div> 
+    <form asp-action="Checkout" method="post" class="mx-auto shadow p-4 rounded bg-light" style="max-width: 600px;">
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label asp-for="FirstName" class="form-label fw-semibold"></label>
+                <input asp-for="FirstName" class="form-control" placeholder="Enter your first name" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="LastName" class="form-label fw-semibold"></label>
+                <input asp-for="LastName" class="form-control" placeholder="Enter your last name" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="AddressLine1"></label>
+                <input asp-for="AddressLine1" class="form-control" />
+                <span asp-validation-for="AddressLine1" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="AddressLine2" class="form-label fw-semibold"></label>
+                <input asp-for="AddressLine2" class="form-control" placeholder="Address line 2 (optional)" />
+                <span asp-validation-for="AddressLine2" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="City" class="form-label fw-semibold"></label>
+                <input asp-for="City" class="form-control" placeholder="City" />
+                <span asp-validation-for="City" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="State" class="form-label fw-semibold"></label>
+                <input asp-for="State" class="form-control" placeholder="State" />
+                <span asp-validation-for="State" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="PinCode" class="form-label fw-semibold"></label>
+                <input asp-for="PinCode" class="form-control" placeholder="Pincode" />
+                <span asp-validation-for="PinCode" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Country" class="form-label fw-semibold"></label>
+                <input asp-for="Country" class="form-control" placeholder="Country" />
+                <span asp-validation-for="Country" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="PhoneNumber" class="form-label fw-semibold"></label>
+                <input asp-for="PhoneNumber" class="form-control" placeholder="Phone number" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label fw-semibold"></label>
+                <input asp-for="Email" class="form-control" placeholder="Email address" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success px-5 py-2 rounded-pill shadow-sm">
+                    Complete Order
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

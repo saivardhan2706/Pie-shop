@@ -1,0 +1,26 @@
+﻿@model WebApplication2.ViewModel.ShoppingCartViewModel
+
+@if (Model?.ShoppingCart?.ShoppingCartItems != null && Model.ShoppingCart.ShoppingCartItems.Count > 0)
+{
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link d-flex align-items-center" asp-controller="ShoppingCart" asp-action="Index">
+                <!-- Cart icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                     class="bi bi-cart me-1" viewBox="0 0 16 16">
+                    <path d="M0 1a1 1 0 0 1 1-1h1.5a.5.5 0 0 1 .485.379L3.89 3H14.5a.5.5
+                            0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5
+                            0 0 1-.491-.408L2.01 3.607 1.61 2H1a1 1
+                            0 0 1-1-1zM4.102 4l1.313 7h7.17l1.313-7H4.102zM5
+                            14a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm6
+                            0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+                </svg>
+
+                <!-- Badge showing item count -->
+                <span class="badge bg-warning text-dark ms-1">
+                    @Model.ShoppingCart.ShoppingCartItems.Count
+                </span>
+            </a>
+        </li>
+    </ul>
+}

@@ -1,0 +1,49 @@
+﻿<input type="text" id="textPieName" placeholder="Enter pie name" />
+<button id="searchButton" class="btn btn-secondary">Search</button>
+
+<table class="table">
+    <tbody></tbody>
+</table>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#searchButton").click(function () {
+            var searchQuery = $.trim($("#textPieName").val());
+
+            $("tbody").html(""); // clear old results
+
+            $.ajax({
+                type: "POST",
+                url: "/api/search",
+                data: JSON.stringify(searchQuery),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (pies) {
+                    if (pies.length === 0) {
+                        $("tbody").append("<tr><td>No pies found</td></tr>");
+                        return;
+                    }
+
+                    $.each(pies, function (i, pie) {
+                        $("tbody").append(`
+                            <tr>
+                                <td>
+                                    <img src="${pie.imageThumbnailUrl}" width="100" class="rounded m-2" />
+                                </td>
+                                <td>
+                                    <h5>
+                                        <a href="/Pie/Details/${pie.pieId}" class="pie-link">${pie.name}</a>
+                                    </h5>
+                                </td>
+                            </tr>
+                        `);
+                    });
+                },
+                error: function (xhr, status, error) {
+                    console.log("Error:", xhr.responseText);
+                }
+            });
+        });
+    });
+</script>

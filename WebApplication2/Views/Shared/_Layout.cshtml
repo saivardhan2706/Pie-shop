@@ -1,0 +1,116 @@
+﻿@*
+    Layout file for Vardhan Pie Shop
+    Includes dynamic category dropdown from CategoryMenu ViewComponent
+*@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vardhan Pie Shop</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Work+Sans" rel="stylesheet" />
+
+    <!-- Bootstrap CSS -->
+    <link href="~/lib/bootstrap/css/bootstrap.css" rel="stylesheet" />
+
+    <!-- Site CSS -->
+    <link href="~/css/site.css" rel="stylesheet" />
+
+    <script src="~/lib/jquery-validate/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validate-unobtrusive/jquery-validate-unobtrusive.js"></script>
+
+    <base href="/" />
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg custom-navbar navbar-dark fixed-top">
+        <div class="container-xl">
+
+            <!-- Logo -->
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <img src="~/Images/bethanylogo.png" width="151" height="47" alt="Vardhan Pie Shop Logo" />
+            </a>
+
+            <!-- Mobile toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+                    aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar content -->
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+
+                <!-- Left side (menu links) -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    <!-- ✅ Dynamic Category Dropdown -->
+                    <li class="nav-item dropdown">
+                        @await Component.InvokeAsync("CategoryMenu")
+                    </li>
+
+                    <!-- Static menu item -->
+                    <li class="nav-item">
+                        <a asp-controller="Contact" asp-action="Index" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+
+                <!-- Right side (icons) -->
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+
+                    <!-- Search Icon -->
+                    <li class="nav-item me-3">
+                        <a class="nav-link" asp-controller="Pie" asp-action="Search" title="Search">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                 class="bi bi-search" viewBox="0 0 16 16">
+                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85
+                                3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242
+                                0a5 5 0 1 1 0-10 5 5 0 0 1 0 10z" />
+                            </svg>
+                        </a>
+                    </li>
+
+                    <!-- Shopping Cart + Login -->
+                    <li class="nav-item">
+                        <vc:shopping-cart-summary></vc:shopping-cart-summary>
+                        <partial name="_LoginPartial" />
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="container mt-5 pt-5">
+        @RenderBody()
+        @RenderSection("Scripts", required: false)
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        .custom-navbar {
+            background-color: orange;
+        }
+
+        .nav-link svg {
+            vertical-align: middle;
+        }
+
+        .dropdown-menu {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .dropdown-item:hover {
+            background-color: #ffe6b3;
+        }
+    </style>
+
+</body>
+</html>

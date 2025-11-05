@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vardhan Pie Shop</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Work+Sans" rel="stylesheet" />
+
+    <!-- Bootstrap CSS -->
+    <link href="~/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Site CSS -->
+    <link href="~/css/site.css" rel="stylesheet" />
+    <script src="~/lib/jquery-validate/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validate-unobtrusive/jquery-validate-unobtrusive.js"></script>
+
+
+    <base href="/" />
+</head>
+<body>
+
+    <!-- Navbar outside container -->
+    <nav class="navbar navbar-expand-lg custom-navbar navbar-dark  fixed-top" aria-label="Vardhan Pie Shop Navigation">
+        <div class="container-xl">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <img src="~/Images/bethanylogo.png" width="151" height="47" alt="Vardhan Pie Shop Logo" />
+            </a>
+
+            <!-- Mobile toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+                    aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar links -->
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <vc:category-menu></vc:category-menu>
+                    <li class="nav-item">
+                        <a asp-controller="Contact" asp-action="Index" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <vc:shopping-cart-summary></vc:shopping-cart-summary>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="container mt-5 pt-5">
+        @RenderBody()
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+<style>
+    .custom-navbar {
+        background-color: orange;
+    }
+</style>

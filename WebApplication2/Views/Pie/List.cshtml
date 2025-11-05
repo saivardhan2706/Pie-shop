@@ -1,0 +1,16 @@
+﻿@model PieListViewModel
+<h1>
+	@Model.CurrentCategory
+</h1>
+
+
+<section class="pies-section">
+    
+
+    <div class="row">
+        @foreach (var pie in Model.Pies)
+        {
+            <partial name="_PieCard" model="pie"/>
+        }
+    </div>
+</section>

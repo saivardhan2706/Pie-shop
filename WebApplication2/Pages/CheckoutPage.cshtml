@@ -1,0 +1,85 @@
+﻿@page
+@model WebApplication2.Pages.CheckoutPageModel
+<form method="post" role="form" class="mx-auto shadow p-4 rounded bg-light">
+	
+	
+
+<div class="container py-5">
+    <h3 class="mb-4 text-center text-primary fw-bold">
+        You're just one step away from your delicious pies 🥧
+    </h3>
+     <div asp-validation-summary="All" class="text-danger"></div> 
+    <form asp-action="Checkout" method="post" style="max-width: 600px;">
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label asp-for="Order.FirstName" class="form-label fw-semibold"></label>
+                    <input asp-for="Order.FirstName" class="form-control" placeholder="Enter your first name" />
+                    <span asp-validation-for="Order.FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                    <label asp-for="Order.LastName" class="form-label fw-semibold"></label>
+                    <input asp-for="Order.LastName" class="form-control" placeholder="Enter your last name" />
+                    <span asp-validation-for="Order.LastName" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                    <label asp-for="Order.AddressLine1"></label>
+                    <input asp-for="Order.AddressLine1" class="form-control" />
+                    <span asp-validation-for="Order.AddressLine1" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                    <label asp-for="Order.AddressLine2" class="form-label fw-semibold"></label>
+                    <input asp-for="Order.AddressLine2" class="form-control" placeholder="Address line 2 (optional)" />
+                    <span asp-validation-for="Order.AddressLine2" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                    <label asp-for="Order.City" class="form-label fw-semibold"></label>
+                    <input asp-for="Order.City" class="form-control" placeholder="City" />
+                    <span asp-validation-for="Order.City" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                    <label asp-for="Order.State" class="form-label fw-semibold"></label>
+                    <input asp-for="Order.State" class="form-control" placeholder="State" />
+                    <span asp-validation-for="Order.State" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                    <label asp-for="Order.PinCode" class="form-label fw-semibold"></label>
+                    <input asp-for="Order.PinCode" class="form-control" placeholder="Pincode" />
+                    <span asp-validation-for="Order.PinCode" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                    <label asp-for="Order.Country" class="form-label fw-semibold"></label>
+                    <input asp-for="Order.Country" class="form-control" placeholder="Country" />
+                    <span asp-validation-for="Order.Country" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                    <label asp-for="Order.PhoneNumber" class="form-label fw-semibold"></label>
+                    <input asp-for="Order.PhoneNumber" class="form-control" placeholder="Phone number" />
+                    <span asp-validation-for="Order.PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                    <label asp-for="Order.Email" class="form-label fw-semibold"></label>
+                    <input asp-for="Order.Email" class="form-control" placeholder="Email address" />
+                    <span asp-validation-for="Order.Email" class="text-danger"></span>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success px-5 py-2 rounded-pill shadow-sm">
+                    Complete Order
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+</form>
